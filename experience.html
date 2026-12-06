@@ -1,11 +1,319 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Human Side of AI in Healthcare</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#24373b;font:17px/1.6 Arial,sans-serif}header{background:#deebed;padding:48px 20px;text-align:center}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:12px auto;max-width:700px}h2{line-height:1.25}small,.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#42636a}main{max-width:760px;margin:30px auto;padding:0 18px}.panel{background:white;border:1px solid #dce5e4;border-radius:18px;padding:clamp(20px,5vw,36px);box-shadow:0 8px 30px #193b4010}button{font:inherit;cursor:pointer;border:1px solid #b8ccce;border-radius:10px;padding:12px 18px;background:#fff;color:#24373b}button.primary{background:#32666e;color:white;border-color:#32666e}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #b47c39;outline-offset:3px}label{display:flex;gap:12px;align-items:flex-start;border:1px solid #d5e0e0;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer}label:has(input:checked){background:#eaf4f3;border-color:#32666e}input{accent-color:#32666e;margin-top:7px}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}progress{width:100%;height:10px;accent-color:#32666e}footer{text-align:center;color:#52686b;font-size:13px;padding:10px 20px 35px}.answer{background:#f1f6f5;padding:14px;border-radius:10px;margin:12px 0}.answer p{margin:4px 0}a{color:#32666e}
-</style></head><body><header><div class="eyebrow">Human Artifact · Prototype 1</div><h1>The Human Side of AI in Healthcare</h1><p>Three decisions. One patient experience.</p></header><main><section class="panel" id="screen" aria-live="polite"></section></main><footer>Created by Madison Curbelo · IDH 3034<br>Fictional educational experience. No medical advice. No responses are stored or transmitted.</footer><script>
-const scenarios=[{title:'Receiving a diagnosis',body:'You visit your doctor because of recurring headaches. An AI tool flags an area on your medical scan for closer review. Your doctor examines the scan and recommends further testing before reaching a diagnosis.',question:'How does knowing AI assisted your doctor affect your confidence?',options:['I feel more confident.','My confidence stays the same.','I feel less confident.','I need more information about the AI tool.']},{title:'Choosing a treatment',body:'At your follow-up appointment, your doctor discusses two possible treatments. An AI tool helps compare the available medical evidence. Your doctor explains the options and asks about your preferences.',question:'How much involvement would you prefer AI to have in this decision?',options:['Help compare treatments and suggest an option for discussion.','Provide information, but leave recommendations to my doctor.','I prefer my doctor to work without AI assistance.','I need more information before deciding.']},{title:'Sharing your medical information',body:'Your doctor offers an optional AI-assisted monitoring program for your follow-up care. The program would require access to additional health information. Traditional follow-up remains available.',question:'Which option would you prefer?',options:['Participate in the program.','Learn about privacy protections before deciding.','Participate only with limited data access, if available.','Choose traditional follow-up.']}];
-let page=-1,answers=[];const screen=document.getElementById('screen');
-function render(){if(page===-1){screen.innerHTML='<div class="eyebrow">Your role: the patient</div><h2>How much would you trust AI with your health?</h2><p>Follow a fictional patient through a medical visit and two follow-up decisions. Consider how AI involvement affects your comfort, confidence, and sense of control.</p><p>There are no right or wrong answers.</p><button class="primary" id="start">Begin your experience</button>';document.getElementById('start').onclick=()=>{page=0;render()};return}
-if(page===scenarios.length){screen.innerHTML='<div class="eyebrow">Your reflection</div><h2>What shaped your trust?</h2>'+scenarios.map((s,i)=>'<div class="answer"><strong>'+s.title+'</strong><p>'+s.options[answers[i]]+'</p></div>').join('')+'<p>Did your comfort with AI change between situations? Would knowing more about the technology or having more control over its use change your choices?</p><p>Your answers reflect personal preferences, not a medical assessment.</p><div class="nav"><button id="back">Back</button><button class="primary" id="restart">Start again</button></div>';document.getElementById('back').onclick=()=>{page--;render()};document.getElementById('restart').onclick=()=>{page=-1;answers=[];render()};return}
-const s=scenarios[page];screen.innerHTML='<div class="eyebrow">Stage '+(page+1)+' of '+scenarios.length+'</div><progress aria-label="Experience progress" max="3" value="'+(page+1)+'"></progress><h2>'+s.title+'</h2><p>'+s.body+'</p><fieldset style="border:0;padding:0;margin:0"><legend><strong>'+s.question+'</strong></legend>'+s.options.map((o,i)=>'<label><input type="radio" name="choice" value="'+i+'" '+(answers[page]===i?'checked':'')+'><span>'+o+'</span></label>').join('')+'</fieldset><div class="nav"><button id="back">Back</button><button class="primary" id="next" '+(answers[page]===undefined?'disabled':'')+'>'+(page===2?'View my reflection':'Continue')+'</button></div>';screen.querySelectorAll('input').forEach(el=>el.onchange=()=>{answers[page]=Number(el.value);document.getElementById('next').disabled=false});document.getElementById('back').onclick=()=>{page--;render()};document.getElementById('next').onclick=()=>{if(answers[page]!==undefined){page++;render()}}}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Human Side of AI in Healthcare</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f0f8fa;
+    color: #183344;
+    font: 17px/1.6 Arial, sans-serif;
+}
+
+header {
+    background: linear-gradient(120deg, #d7f0f3, #dce6fa);
+    padding: 48px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+    margin: 12px auto;
+    max-width: 750px;
+}
+
+h2 {
+    line-height: 1.25;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #426578;
+}
+
+main {
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dce6ec;
+    border-radius: 18px;
+    padding: clamp(20px, 5vw, 36px);
+    box-shadow: 0 8px 30px #18334410;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #b8ccd8;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: white;
+    color: #183344;
+}
+
+button.primary {
+    background: #284e68;
+    color: white;
+    border-color: #284e68;
+}
+
+button.primary:hover {
+    background: #183344;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+button:focus-visible, input:focus-visible {
+    outline: 3px solid #477fa6;
+    outline-offset: 3px;
+}
+
+label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid #d5e0e8;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+label:hover {
+    background: #f0f8fa;
+}
+
+label:has(input:checked) {
+    background: #e3eff8;
+    border-color: #284e68;
+}
+
+input {
+    accent-color: #284e68;
+    margin-top: 7px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+progress {
+    width: 100%;
+    height: 10px;
+    accent-color: #477fa6;
+}
+
+footer {
+    text-align: center;
+    color: #526878;
+    font-size: 13px;
+    padding: 10px 20px 35px;
+}
+
+.answer {
+    background: #edf5fa;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.answer p {
+    margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">Human Artifact | First Prototype</div>
+    <h1>The Human Side of AI in Healthcare</h1>
+    <p>How would you feel about AI being part of your care?</p>
+</header>
+
+<main>
+    <section class="panel" id="screen" aria-live="polite"></section>
+</main>
+
+<footer>
+    Created by Madison Curbelo | IDH 3034
+    <br>
+    Fictional patient experience. No medical advice.
+    Your answers are not saved or shared.
+</footer>
+
+<script>
+
+const scenarios = [
+    {
+        title: "Receiving a diagnosis",
+        body: "You visit your doctor because you keep getting headaches. An AI tool spots something on your scan. Your doctor reviews the scan and recommends more tests before making a diagnosis.",
+        question: "How do you feel knowing AI helped review your scan?",
+        options: [
+            "I feel more confident.",
+            "I feel the same as before.",
+            "I feel less confident.",
+            "I would like to know more about the AI tool."
+        ]
+    },
+    {
+        title: "Choosing a treatment",
+        body: "At your next appointment, your doctor explains two treatment options. An AI tool helps compare the research behind both options. Your doctor asks which option you feel more comfortable with.",
+        question: "What role would you want AI to play?",
+        options: [
+            "Help compare treatments and suggest an option.",
+            "Provide information, but let my doctor recommend a treatment.",
+            "I would prefer my doctor to work without AI.",
+            "I need more information before deciding."
+        ]
+    },
+    {
+        title: "Sharing your medical information",
+        body: "Your doctor offers a program using AI to help monitor your health. The program needs access to more of your medical information. You also have the option of regular follow-up visits.",
+        question: "Which option would you prefer?",
+        options: [
+            "Join the program.",
+            "Ask how my information will be protected before deciding.",
+            "Join only if I have control over what information I share.",
+            "Stick with regular follow-up visits."
+        ]
+    }
+];
+
+let page = -1;
+let answers = [];
+
+const screen = document.getElementById("screen");
+
+function render() {
+
+    if (page === -1) {
+        screen.innerHTML = `
+            <div class="eyebrow">Your role: the patient</div>
+            <h2>How much would you trust AI with your health?</h2>
+            <p>Put yourself in a patient's position. You will go through three situations involving AI in healthcare and choose the responses closest to how you feel.</p>
+            <p>There are no right or wrong answers.</p>
+            <button class="primary" id="start">Get started</button>
+        `;
+
+        document.getElementById("start").onclick = () => {
+            page = 0;
+            render();
+        };
+
+        return;
+    }
+
+    if (page === scenarios.length) {
+        screen.innerHTML = `
+            <div class="eyebrow">Your reflection</div>
+            <h2>Looking back at your choices</h2>
+
+            ${scenarios.map((s, i) => `
+                <div class="answer">
+                    <strong>${s.title}</strong>
+                    <p>${s.options[answers[i]]}</p>
+                </div>
+            `).join("")}
+
+            <p>Did you feel differently about AI in each situation? Would you feel more comfortable if you had more control over when and how your doctor used AI?</p>
+
+            <p>Your answers reflect your personal preferences.</p>
+
+            <div class="nav">
+                <button id="back">Back</button>
+                <button class="primary" id="restart">Start again</button>
+            </div>
+        `;
+
+        document.getElementById("back").onclick = () => {
+            page--;
+            render();
+        };
+
+        document.getElementById("restart").onclick = () => {
+            page = -1;
+            answers = [];
+            render();
+        };
+
+        return;
+    }
+
+    const s = scenarios[page];
+
+    screen.innerHTML = `
+        <div class="eyebrow">Scenario ${page + 1} of ${scenarios.length}</div>
+
+        <progress aria-label="Experience progress" max="3" value="${page + 1}"></progress>
+
+        <h2>${s.title}</h2>
+
+        <p>${s.body}</p>
+
+        <fieldset style="border:0;padding:0;margin:0">
+            <legend><strong>${s.question}</strong></legend>
+
+            ${s.options.map((option, i) => `
+                <label>
+                    <input type="radio" name="choice" value="${i}" ${answers[page] === i ? "checked" : ""}>
+                    <span>${option}</span>
+                </label>
+            `).join("")}
+        </fieldset>
+
+        <div class="nav">
+            <button id="back">Back</button>
+            <button class="primary" id="next" ${answers[page] === undefined ? "disabled" : ""}>
+                ${page === 2 ? "Review my answers" : "Continue"}
+            </button>
+        </div>
+    `;
+
+    screen.querySelectorAll("input").forEach(el => {
+        el.onchange = () => {
+            answers[page] = Number(el.value);
+            document.getElementById("next").disabled = false;
+        };
+    });
+
+    document.getElementById("back").onclick = () => {
+        page--;
+        render();
+    };
+
+    document.getElementById("next").onclick = () => {
+        if (answers[page] !== undefined) {
+            page++;
+            render();
+        }
+    };
+}
+
 render();
-</script></body></html>
+
+</script>
+</body>
+</html>
