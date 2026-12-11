@@ -1,16 +1,1036 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Human Side of AI in Healthcare</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f0f8fa;color:#183344;font:17px/1.6 Arial,sans-serif}nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;padding:18px;background:white;border-bottom:1px solid #d4e4eb}nav a{color:#284e68;font-size:14px;font-weight:bold;text-decoration:none}nav a:first-child{margin-right:auto}header{text-align:center;background:linear-gradient(120deg,#d7f0f3,#dce6fa);padding:48px 20px}h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px auto;max-width:800px}h2{line-height:1.3;margin:8px 0 16px}h3{line-height:1.3}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#426578;font-weight:bold}main{max-width:850px;margin:32px auto;padding:0 18px}.panel{background:white;border:1px solid #dbe8ed;border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 24px #1833440b;margin-bottom:22px}button,.button{font:inherit;font-weight:bold;background:#284e68;color:white;border:1px solid #284e68;border-radius:9px;padding:12px 19px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#183344}button:focus-visible,a:focus-visible{outline:3px solid #a96b20;outline-offset:3px}.secondary{background:white;color:#284e68}.secondary:hover{background:#e7f2f7}.choice{display:block;width:100%;text-align:left;background:#f5f9fc;color:#183344;border:1px solid #c5dce6;margin:10px 0;font-weight:normal}.choice:hover,.choice[aria-pressed=true]{background:#dceef6;color:#183344;border-color:#284e68}.choice[aria-pressed=true]{box-shadow:inset 4px 0 #284e68}.actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px}.facts{background:#edf5fb;padding:18px;border-radius:10px;margin-top:18px}.facts p{margin:8px 0}.response{background:#e8f4f1;border-left:4px solid #39776f;padding:16px;margin-top:18px;border-radius:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.tile{padding:18px;border:1px solid #d4e4eb;border-radius:12px;background:#f8fbfd}.tile h3{margin-top:0}progress{width:100%;height:9px;accent-color:#39776f}footer{text-align:center;font-size:13px;padding:20px;color:#426578}a{color:#205b7b}summary{cursor:pointer;font-weight:bold}.muted{color:#426578;font-size:14px}.tag{display:inline-block;background:#e4eff7;color:#284e68;border-radius:20px;padding:4px 12px;font-size:13px}.hidden{display:none}section{scroll-margin-top:20px}.bar{height:10px;background:#e5edf1;border-radius:10px;overflow:hidden}.bar span{height:100%;display:block;background:#39776f}ul{padding-left:22px}@media(max-width:500px){nav a:first-child{width:100%;text-align:center;margin:0}header{padding:32px 15px}}
-</style></head><body><nav aria-label="Main navigation"><a href="#home">Human Artifact</a><a href="#journey">Patient journey</a><a href="infographic.html">The research</a><a href="#about">About</a></nav><header id="home"><div class="eyebrow">An interactive project by Madison Curbelo</div><h1>The Human Side of AI in Healthcare</h1><p>How much say would you want in the way AI is used in your care?</p><a class="button" href="#journey">Become the patient</a><p class="muted">Six decisions · About 5–8 minutes · No right or wrong answers</p></header><main><section class="panel" id="journey"><div id="screen" aria-live="polite"></div></section><section class="panel" id="research"><div class="eyebrow">Learn more</div><h2>What happens outside the simulation?</h2><p>AI is already used for tasks such as organizing clinical information, drafting notes and helping clinicians review medical images. The risks depend on the task, the quality of the system and how people use its results.</p><div class="grid"><div class="tile"><h3>Patient trust</h3><p>Would you feel differently about a recommendation if you knew AI helped produce it?</p><a href="infographic.html">Explore my research infographic</a></div><div class="tile"><h3>Who is responsible?</h3><p>Healthcare workers still need to review information, explain decisions and respond to patient concerns. A confident prediction is not a guarantee.</p><a href="https://www.who.int/publications/i/item/9789240029200">WHO: Ethics and governance of AI for health</a></div></div></section><section class="panel" id="about"><div class="eyebrow">Behind the project</div><h2>Why I chose healthcare</h2><p>As a nursing student, I am interested in what happens to the relationship between patients and healthcare professionals as AI becomes more common. This project explores how much control a patient might want over its use.</p><h3>Connections to Humans in the Age of Bots</h3><details><summary>Human agency</summary><p>Having agency means being able to make meaningful choices. In healthcare, patients need understandable information and opportunities to ask questions about their care.</p></details><details><summary>Mustafa Suleyman: The containment problem</summary><p>Useful technologies are difficult to control once they spread. If hospitals come to depend on AI, maintaining meaningful patient choice and oversight becomes an important question.</p></details><details><summary>Lewis Mumford: Technology and everyday life</summary><p>Mumford's discussion of the mechanical clock shows how technology shapes routines. AI might become so familiar in healthcare that patients stop noticing its role.</p></details><p class="muted">Course readings: Mustafa Suleyman, The Coming Wave; Lewis Mumford, Technics and Civilization.</p><a href="experience.html">See my first prototype</a> · <a href="infographic.html">See my earlier infographic</a></section></main><footer>Madison Curbelo | IDH 3034 · Humans in the Age of Bots<br>Fictional educational simulation, not medical advice. Choices stay in this page and are not collected or sent.</footer><script>
-const scenarios=[
-{title:'Your first appointment',topic:'Transparency',body:'You have been having recurring headaches. At your appointment, the doctor explains that an AI tool will help review your medical scan. The doctor will also review the scan personally.',question:'How would you respond?',choices:[['I am comfortable with both reviewing my scan.','You agree to the review. Your doctor explains that the AI result will be considered alongside the examination.','assist'],['I want to know how the AI works first.','Your doctor pauses to explain the tool and its limitations before continuing.','explain'],['I would prefer a review without AI, if possible.','You ask about an alternative. Your doctor explains what options are available at this clinic.','control']],fact:'AI tools may help identify patterns on medical images. A flagged finding still needs clinical interpretation. Asking how AI is involved is a reasonable part of discussing care.'},
-{title:'An unexpected result',topic:'Clinical judgment',body:'At your follow-up, the AI has flagged an area on your scan for closer review. Your doctor is unsure whether the finding is significant and suggests getting a specialist’s opinion.',question:'What matters most to you right now?',choices:[['I am glad the AI noticed something worth checking.','You feel reassured by the additional review, while the doctor arranges the specialist assessment.','assist'],['I want the doctor to explain the uncertainty.','You discuss what the finding does and does not tell you before the next appointment.','explain'],['I want an independent specialist review.','You ask the specialist to assess the images independently.','control']],fact:'AI may flag findings that turn out to be harmless or miss findings that matter. A second review may help resolve uncertainty. A flag alone is not a diagnosis.'},
-{title:'Discussing your treatment',topic:'Patient involvement',body:'After further evaluation, your healthcare team discusses a treatment plan. An AI tool has helped compare options, but the doctor explains that your preferences and medical history also matter.',question:'How involved would you like AI to be?',choices:[['Use AI to help compare the available options.','Your doctor reviews the suggested options with you and discusses their potential benefits and risks.','assist'],['Show me why the suggested option fits my situation.','You ask for an explanation of the recommendation, including any uncertainties.','explain'],['I want my clinician and me to make the decision without AI input, if feasible.','You discuss whether a non-AI approach is available and how the decision would be made.','control']],fact:'Treatment choices involve individual goals, risks and preferences. Decision support should inform a conversation rather than substitute for informed clinical judgment.'},
-{title:'A conversation with your nurse',topic:'Human connection',body:'You are nervous about the next steps. Your nurse offers an AI-generated explanation of your care plan, then asks how you are feeling. You still have questions.',question:'What would help you feel more comfortable?',choices:[['Read the explanation and ask the nurse if needed.','You review the information at your own pace, with the nurse available to answer questions.','assist'],['Ask the nurse to go through the explanation with me.','The nurse reviews the information with you and checks your understanding.','explain'],['Talk directly with the nurse before reading anything.','You explain your worries and ask the nurse to discuss the plan with you.','control']],fact:'Written explanations may support understanding, but they do not replace listening, reassurance or checking whether a patient understands their care.'},
-{title:'A request to share your data',topic:'Privacy and consent',body:'The clinic invites you to join an optional research project to improve an AI system using patient records. You are told participation is voluntary.',question:'What would you choose?',choices:[['Participate after reviewing the consent information.','You review the proposed use of the records and decide whether to consent.','assist'],['Ask who will access my information and how it will be protected.','You request more details before deciding whether to participate.','explain'],['Decline participation in the research project.','You choose not to join this optional project.','control']],fact:'Research participation and routine clinical data use are different. Privacy protections, consent requirements and available choices depend on the setting and applicable rules.'},
-{title:'Going home',topic:'Responsibility',body:'Before leaving, you receive discharge instructions drafted with help from AI. The nurse says the team has checked them. You notice the wording of one instruction is unclear.',question:'What would you do?',choices:[['Ask the nurse to clarify the instruction before I leave.','The nurse checks the instructions and explains the unclear part.','assist'],['Ask the nurse to review the whole document with me.','You go through the instructions together and discuss what to do if you have questions later.','explain'],['Request a clinician-written explanation of the unclear part.','You ask for a direct explanation tailored to your situation.','control']],fact:'AI-generated documents may contain errors or confusing wording. Patients should have an opportunity to clarify instructions with their healthcare team.'}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human Side of AI in Healthcare</title>
+
+<style>
+:root {
+  --ink: #183344;
+  --blue: #284e68;
+  --teal: #397b80;
+  --soft: #f0f8fa;
+  --border: #d2e3ea;
+  --gradient: linear-gradient(120deg, #d7f0f3, #dce6fa);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 500;
+  max-width: 850px;
+  margin: 18px auto;
+}
+
+h2 { font-size: 30px; }
+h3 { font-size: 22px; }
+
+nav {
+  background: white;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+nav div {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+a { color: var(--blue); }
+
+nav a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover { text-decoration: underline; }
+
+header {
+  background: var(--gradient);
+  text-align: center;
+  padding: 60px 24px;
+}
+
+header p {
+  max-width: 620px;
+  margin: 18px auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #3c6478;
+}
+
+.heartbeat {
+  width: 230px;
+  max-width: 80%;
+  margin: 15px auto;
+  display: block;
+}
+
+main {
+  max-width: 980px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 38px);
+  margin: 24px 0;
+  box-shadow: 0 8px 25px rgba(24,51,68,.05);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.mini {
+  background: #f3f8fb;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.mini h3 { margin-top: 0; }
+
+.button, button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  padding: 13px 22px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s;
+}
+
+.button:hover, button:hover {
+  background: #3c687e;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #397b80;
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: white;
+  color: var(--blue);
+}
+
+.secondary:hover {
+  background: #e5f1f6;
+}
+
+.choice {
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  background: #f5f9fc;
+  border: 1px solid var(--border);
+  padding: 15px 18px;
+  margin: 6px 0;
+  font-weight: normal;
+}
+
+.choice:hover { background: #e7f1f8; }
+
+.choice.selected {
+  background: #dceef5;
+  border-color: var(--blue);
+  box-shadow: inset 4px 0 var(--blue);
+}
+
+.small {
+  font-size: 13px;
+  color: #486575;
+}
+
+.visual {
+  background: var(--gradient);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.visual svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: 155px;
+  margin: auto;
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0 20px;
+}
+
+.progress span {
+  flex: 1;
+  height: 7px;
+  background: #e2edf0;
+  border-radius: 10px;
+}
+
+.progress span.active {
+  background: var(--teal);
+}
+
+.topic {
+  display: inline-block;
+  background: #e5f0f6;
+  color: var(--blue);
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 12px;
+}
+
+.dialogue {
+  background: #f1f6fa;
+  border-left: 3px solid #7296aa;
+  padding: 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 20px 0;
+}
+
+.dialogue p { margin-bottom: 0; }
+
+.feedback {
+  padding: 18px;
+  border-radius: 12px;
+  background: #e5f3ef;
+  border-left: 4px solid var(--teal);
+  margin-top: 18px;
+}
+
+.education {
+  padding: 18px;
+  border-radius: 12px;
+  background: #eaf2fa;
+  margin-top: 14px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.bar {
+  background: #e3edf1;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 10px;
+  margin-bottom: 22px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 20px;
+}
+
+details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #f5f9fb;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+iframe {
+  width: 100%;
+  height: 750px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 13px;
+  color: #486575;
+}
+
+@media (max-width: 600px) {
+  header { padding: 40px 20px; }
+  iframe { height: 650px; }
+  nav { justify-content: center; }
+  nav div { justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav aria-label="Main navigation">
+  <a href="#home">Human Artifact</a>
+  <div>
+    <a href="#research">The research</a>
+    <a href="#journey">Patient journey</a>
+    <a href="#about">About the project</a>
+  </div>
+</nav>
+
+<header id="home">
+  <div class="eyebrow">
+    An interactive project by Madison Curbelo
+  </div>
+
+  <h1>The Human Side of AI in Healthcare</h1>
+
+  <svg class="heartbeat" viewBox="0 0 300 65"
+       aria-hidden="true">
+    <path d="M0 33H75L88 20L100 46L118 5L134 59L148 27L160 33H300"
+          fill="none" stroke="#397b80"
+          stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+
+  <p>
+    If your doctor used AI during your appointment,
+    how much would you want to know?
+    How much say would you want in your care?
+  </p>
+
+  <a class="button" href="#journey">Become the patient</a>
+
+  <p class="small">
+    Six decisions · One patient experience · No right or wrong answers
+  </p>
+</header>
+
+<main>
+
+<section class="card">
+  <span class="eyebrow">Welcome</span>
+  <h2>Let's talk about trust.</h2>
+
+  <p>
+    AI is becoming more common in healthcare.
+    From reviewing medical scans to organizing patient records,
+    these tools are changing parts of the way people receive care.
+    But how would you feel if you were the person sitting
+    in the examination room?
+  </p>
+
+  <div class="intro-grid">
+    <div class="mini">
+      <h3>01. Learn</h3>
+      <p>Explore research on AI and its growing role in healthcare.</p>
+      <a href="#research">Explore the facts</a>
+    </div>
+
+    <div class="mini">
+      <h3>02. Experience</h3>
+      <p>Make six decisions from a patient's perspective.</p>
+      <a href="#journey">Begin your appointment</a>
+    </div>
+
+    <div class="mini">
+      <h3>03. Reflect</h3>
+      <p>Look back at your choices and consider what matters most to you.</p>
+      <a href="#journey">Start your journey</a>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="research">
+  <span class="eyebrow">Part one · The research</span>
+  <h2>Where are we now?</h2>
+
+  <p>
+    Before stepping into the patient's position,
+    explore the infographic I developed earlier in the semester.
+    My research focuses on AI adoption, patient trust,
+    and concerns about relying on technology in medicine.
+  </p>
+
+  <details>
+    <summary>Explore my interactive infographic</summary>
+
+    <p class="small">
+      Scroll within the infographic to explore its sections.
+    </p>
+
+    <iframe
+      src="infographic.html"
+      title="AI in Healthcare research infographic"
+      loading="lazy">
+    </iframe>
+
+    <p>
+      <a href="infographic.html" target="_blank" rel="noopener">
+        Open the full infographic in a new tab
+      </a>
+    </p>
+  </details>
+
+  <a class="button" href="#journey">Continue to the patient journey</a>
+</section>
+
+<section class="card" id="journey">
+  <div id="screen" aria-label="Interactive patient experience"></div>
+</section>
+
+<section class="card" id="about">
+  <span class="eyebrow">Behind the project</span>
+  <h2>Why healthcare?</h2>
+
+  <p>
+    I chose healthcare because of my interest in nursing.
+    I wanted to explore what the growing use of AI means
+    for the people receiving care, especially when they
+    feel nervous, confused, or uncertain.
+  </p>
+
+  <p>
+    This project began as an infographic about AI in healthcare.
+    I expanded the idea into an interactive patient experience
+    because I wanted visitors to consider their own preferences
+    while learning about the technology.
+  </p>
+
+  <h2>Connecting to the bigger picture</h2>
+
+  <div class="intro-grid">
+
+    <div class="mini">
+      <h3>Human agency</h3>
+      <p>
+        Patients deserve a voice in decisions about their care.
+        Knowing how technology is involved gives them an
+        opportunity to ask questions and express concerns.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Technological dependence</h3>
+      <p>
+        Lewis Mumford's discussion of the mechanical clock
+        shows how inventions eventually shape everyday habits.
+        AI raises similar questions about how medical routines
+        might change as its use becomes more familiar.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>The containment problem</h3>
+      <p>
+        In The Coming Wave, Mustafa Suleyman explores
+        the difficulty of controlling emerging technologies.
+        In healthcare, this raises questions about who sets
+        limits and who takes responsibility when problems occur.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Human connection</h3>
+      <p>
+        A medical recommendation is only one part of care.
+        Listening to patients, understanding their concerns,
+        and respecting their wishes still matter.
+      </p>
+    </div>
+
+  </div>
+
+  <h3>Explore further</h3>
+
+  <ul>
+    <li>
+      <a href="infographic.html">
+        My original research infographic and its sources
+      </a>
+    </li>
+    <li>
+      <a href="experience.html">
+        The first version of my patient experience
+      </a>
+    </li>
+    <li>
+      <a href="https://www.who.int/publications/i/item/9789240029200"
+         target="_blank" rel="noopener">
+        World Health Organization: Ethics and Governance of AI for Health
+      </a>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Created by Madison Curbelo · IDH 3034</p>
+  <p>Humans in the Age of Bots · Fall 2026</p>
+  <p>
+    A fictional educational experience, not medical advice.
+    Your answers are not saved or submitted by this activity.
+  </p>
+  <a href="#home">Back to the top</a>
+</footer>
+
+<script>
+
+const illustrations = [
+
+  `<rect x="20" y="18" width="280" height="130" rx="18" fill="#c3dfe9"/>
+   <rect x="34" y="30" width="68" height="65" rx="5" fill="#f6fcff"/>
+   <path d="M68 30V95M34 62H102" stroke="#a7c8d6" stroke-width="3"/>
+   <circle cx="130" cy="55" r="21" fill="#d6aa8c"/>
+   <path d="M109 56Q100 24 130 26Q155 26 151 56L140 40Q126 49 109 56" fill="#51443e"/>
+   <path d="M100 90Q130 73 160 90L170 140H90Z" fill="white"/>
+   <path d="M112 86V106Q112 124 130 124Q148 124 148 104V86" fill="none" stroke="#315b71" stroke-width="3"/>
+   <circle cx="148" cy="104" r="6" fill="#315b71"/>
+   <circle cx="215" cy="68" r="19" fill="#bc896d"/>
+   <path d="M196 68Q187 38 215 40Q240 40 234 68L222 52Q208 62 196 68" fill="#54463e"/>
+   <path d="M187 100Q215 84 243 100L252 140H180Z" fill="#7099b0"/>
+   <path d="M160 108L183 113" stroke="#d6aa8c" stroke-width="10" stroke-linecap="round"/>`,
+
+  `<rect x="40" y="16" width="240" height="133" rx="16" fill="#c3dfe9"/>
+   <rect x="65" y="24" width="190" height="110" rx="10" fill="#284e68"/>
+   <rect x="75" y="34" width="170" height="90" rx="5" fill="#54758a"/>
+   <path d="M160 43C112 37 99 91 125 111C142 124 150 105 160 109C175 120 211 113 211 79C211 54 183 39 160 43Z" fill="#c5dce8"/>
+   <path d="M160 43V109M130 59Q149 75 135 99M183 57Q170 75 191 99" fill="none" stroke="#819eaf" stroke-width="3"/>
+   <circle cx="185" cy="75" r="13" fill="none" stroke="#f2d5a0" stroke-width="4"/>
+   <path d="M200 89L219 107" stroke="#f2d5a0" stroke-width="4" stroke-linecap="round"/>`,
+
+  `<rect x="45" y="19" width="230" height="130" rx="18" fill="#c3dfe9"/>
+   <rect x="64" y="33" width="91" height="107" rx="8" fill="white"/>
+   <rect x="86" y="25" width="47" height="18" rx="5" fill="#6a9bae"/>
+   <path d="M80 60H139M80 80H139M80 100H139M80 120H139" stroke="#abc4d0" stroke-width="4" stroke-linecap="round"/>
+   <rect x="172" y="45" width="84" height="70" rx="9" fill="#284e68"/>
+   <rect x="181" y="54" width="66" height="52" rx="4" fill="#eef8fb"/>
+   <path d="M193 92V75M207 92V65M221 92V81M235 92V60" stroke="#397b80" stroke-width="7"/>
+   <rect x="205" y="115" width="17" height="14" fill="#284e68"/>
+   <path d="M189 132H238" stroke="#284e68" stroke-width="6" stroke-linecap="round"/>`,
+
+  `<rect x="20" y="18" width="280" height="130" rx="18" fill="#c3dfe9"/>
+   <circle cx="104" cy="62" r="22" fill="#c88f73"/>
+   <path d="M82 61Q74 30 104 31Q132 31 126 63L115 47Q97 56 82 61" fill="#453a37"/>
+   <path d="M72 99Q104 78 136 99L145 144H62Z" fill="#6696ad"/>
+   <rect x="99" y="101" width="20" height="13" rx="3" fill="white"/>
+   <circle cx="221" cy="75" r="19" fill="#d9af92"/>
+   <path d="M201 75Q195 47 220 45Q243 44 240 75L230 60Q218 68 201 75" fill="#68534b"/>
+   <path d="M193 105Q221 90 249 105L259 144H183Z" fill="#f3f7fa"/>
+   <path d="M136 113L185 121" stroke="#c88f73" stroke-width="10" stroke-linecap="round"/>
+   <path d="M151 30Q170 12 184 30Q198 12 217 30Q225 50 184 72Q143 50 151 30Z" fill="#b57981"/>`,
+
+  `<rect x="35" y="17" width="250" height="130" rx="18" fill="#c3dfe9"/>
+   <path d="M62 47H116L130 60H209Q219 60 219 71V133H62Z" fill="#6998ae"/>
+   <rect x="78" y="33" width="107" height="90" rx="6" fill="white"/>
+   <path d="M95 53H167M95 70H167M95 87H145" stroke="#b6d0dd" stroke-width="4"/>
+   <path d="M62 80H219L210 140H72Z" fill="#91b5c6"/>
+   <rect x="185" y="82" width="67" height="55" rx="10" fill="#284e68"/>
+   <path d="M198 83V68A21 21 0 0 1 240 68V83" fill="none" stroke="#284e68" stroke-width="7"/>
+   <circle cx="219" cy="104" r="6" fill="#f2d5a0"/>
+   <path d="M219 108V120" stroke="#f2d5a0" stroke-width="5"/>`,
+
+  `<rect x="35" y="17" width="250" height="130" rx="18" fill="#c3dfe9"/>
+   <path d="M49 75L114 27L179 75" fill="none" stroke="#397b80" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+   <rect x="62" y="75" width="104" height="65" rx="4" fill="white"/>
+   <rect x="103" y="103" width="28" height="37" fill="#80a7ba"/>
+   <rect x="75" y="87" width="20" height="20" rx="3" fill="#c3dfe9"/>
+   <rect x="177" y="29" width="80" height="114" rx="9" fill="white" stroke="#a5c2d0"/>
+   <rect x="198" y="20" width="39" height="17" rx="5" fill="#6998ae"/>
+   <path d="M190 59L196 65L206 51M190 84L196 90L206 76M190 109L196 115L206 101" stroke="#397b80" stroke-width="3" fill="none"/>
+   <path d="M214 59H244M214 84H244M214 109H244" stroke="#abc4d0" stroke-width="4" stroke-linecap="round"/>`
 ];
-let step=-1,answers=[],initial=null;const screen=document.getElementById('screen');
-function render(){if(step===-1){screen.innerHTML=`<span class="eyebrow">Before you begin</span><h2>How do you feel about AI in healthcare?</h2><p>For the next few minutes, you will follow a fictional patient’s experience. First, choose how comfortable you feel with AI being involved in your care.</p>${['Comfortable','Unsure','Uncomfortable'].map((x,i)=>`<button class="choice" aria-pressed="${initial===i}" onclick="start(${i})">${x}</button>`).join('')}<p class="muted">Your choices are private. This is a reflection activity, not a test.</p>`;return}if(step===scenarios.length){const counts={assist:0,explain:0,control:0};answers.forEach((a,i)=>counts[scenarios[i].choices[a][2]]++);const labels={assist:'Comfort with AI assistance',explain:'Preference for explanations',control:'Preference for direct human involvement or control'};screen.innerHTML=`<span class="eyebrow">Your reflection</span><h2>What mattered most to you?</h2><p>You started the experience feeling <strong>${['comfortable','unsure','uncomfortable'][initial]}</strong> about AI in healthcare.</p><p>Here is how your choices were grouped. These categories overlap and are not a psychological assessment.</p>${Object.keys(counts).map(k=>`<p>${labels[k]}: ${counts[k]} of 6</p><div class="bar"><span style="width:${counts[k]/6*100}%"></span></div>`).join('')}<h3>Look back at your decisions</h3>${scenarios.map((s,i)=>`<details class="tile"><summary>${i+1}. ${s.title}</summary><p>${s.choices[answers[i]][0]}</p><p>${s.fact}</p></details>`).join('')}<h3>Has your comfort level changed?</h3><div id="after">${['More comfortable','About the same','Less comfortable'].map(x=>`<button class="choice" onclick="finish(this)">${x}</button>`).join('')}</div><p id="closing" class="facts">Would you feel differently if you had more information or more say in how the technology was used?</p><div class="actions"><button class="secondary" onclick="move(-1)">Back</button><button onclick="reset()">Start again</button></div>`;return}const s=scenarios[step],a=answers[step];screen.innerHTML=`<div class="eyebrow">Decision ${step+1} of ${scenarios.length}</div><progress value="${step+1}" max="${scenarios.length}" aria-label="Journey progress"></progress><p><span class="tag">${s.topic}</span></p><h2>${s.title}</h2><p>${s.body}</p><h3>${s.question}</h3>${s.choices.map((c,i)=>`<button class="choice" aria-pressed="${a===i}" onclick="choose(${i})">${c[0]}</button>`).join('')}${a!==undefined?`<div class="response"><strong>What happens next</strong><p>${s.choices[a][1]}</p></div><div class="facts"><strong>Why this matters</strong><p>${s.fact}</p></div>`:''}<div class="actions"><button class="secondary" onclick="move(-1)">Back</button><button onclick="move(1)" ${a===undefined?'disabled style="opacity:.45;cursor:default"':''}>${step===scenarios.length-1?'See my reflection':'Continue'}</button></div>`}
-function start(i){initial=i;step=0;render()}function choose(i){answers[step]=i;render();screen.querySelectorAll('.choice')[i].focus()}function move(d){if(d===1&&answers[step]===undefined)return;step+=d;render();document.getElementById('journey').scrollIntoView({block:'start'})}function reset(){step=-1;answers=[];initial=null;render();document.getElementById('journey').scrollIntoView()}function finish(b){document.querySelectorAll('#after button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('closing').textContent='Your response: '+b.textContent+'. Think about which situation influenced your answer most. What would you want your healthcare team to know about your preferences?'}render();
-</script></body></html>
+
+const scenarios = [
+
+{
+  title: "Your first appointment",
+  place: "At the doctor's office",
+  topic: "Transparency",
+  story: "You've been having headaches for a few weeks. During your appointment, your doctor mentions an AI program used to help review medical scans.",
+  speaker: "Your doctor",
+  dialogue: "We'll use the program as an extra set of eyes on your scan. A clinician will review the results too.",
+  question: "How would you respond?",
+  choices: [
+    "I'm comfortable with both reviewing my scan.",
+    "I'd like to know how the program works first.",
+    "I'd prefer a review without AI, if possible."
+  ],
+  responses: [
+    "Your doctor confirms the clinical team will review the results and explain any findings.",
+    "Your doctor takes a moment to explain what the program looks for and what its limitations are.",
+    "Your doctor discusses whether an AI-free review is available at the clinic."
+  ],
+  lesson: "AI tools help identify patterns in medical images. They still have limitations. Asking when and why AI is involved helps you participate in decisions about your care."
+},
+
+{
+  title: "An unexpected result",
+  place: "Your follow-up appointment",
+  topic: "Clinical judgment",
+  story: "A few days later, you return for your results. The AI program flagged an area on your scan. Your doctor is unsure whether the finding is significant.",
+  speaker: "Your doctor",
+  dialogue: "The program noticed something worth checking. I'd like a specialist to take another look before we draw any conclusions.",
+  question: "What matters most to you right now?",
+  choices: [
+    "I'm glad the program noticed something worth checking.",
+    "I'd like someone to explain why the results are uncertain.",
+    "I'd feel better with an independent specialist review."
+  ],
+  responses: [
+    "You agree to the specialist review. Your doctor reminds you the AI finding is not a confirmed diagnosis.",
+    "Your doctor explains the uncertainty and why further review is important.",
+    "Your doctor discusses arranging a second opinion and how the specialist would review your scan."
+  ],
+  lesson: "An AI alert does not automatically mean a patient has a medical condition. False alarms and missed findings are possible. Clinical judgment remains important."
+},
+
+{
+  title: "Discussing your treatment",
+  place: "Making a care plan",
+  topic: "Patient involvement",
+  story: "After further evaluation, your healthcare team discusses a plan for managing your symptoms. An AI tool helped organize possible treatment options.",
+  speaker: "Your doctor",
+  dialogue: "The program helped us compare some options. I'd like to hear what matters to you before we decide on a plan.",
+  question: "How involved would you like AI to be?",
+  choices: [
+    "I'm comfortable using AI to help compare my options.",
+    "I'd like to understand why those options were suggested.",
+    "I want the discussion to focus on my doctor's judgment and my preferences."
+  ],
+  responses: [
+    "Your doctor reviews the available options with you, including their benefits and limitations.",
+    "Your doctor explains the reasoning behind the options and asks about your concerns.",
+    "Your doctor discusses the clinical findings and your personal priorities before agreeing on a plan with you."
+  ],
+  lesson: "Treatment decisions involve medical evidence, individual circumstances, and patient preferences. A recommendation alone does not determine the best choice for every patient."
+},
+
+{
+  title: "A conversation with your nurse",
+  place: "Preparing for the next steps",
+  topic: "Human connection",
+  story: "You're feeling overwhelmed. Your nurse offers a written explanation of your care plan, prepared with help from AI, and offers to discuss your concerns.",
+  speaker: "Your nurse",
+  dialogue: "I know this is a lot of information. Would you like to read through the explanation or talk about everything together?",
+  question: "What would make you feel most supported?",
+  choices: [
+    "I'd like to read the explanation on my own first.",
+    "I'd like to read through the information with my nurse.",
+    "I'd prefer to sit down and talk with my nurse."
+  ],
+  responses: [
+    "Your nurse gives you time to read and offers to answer any questions afterward.",
+    "You and your nurse review the explanation together and clarify anything confusing.",
+    "Your nurse sits with you, listens to your concerns, and explains the next steps."
+  ],
+  lesson: "AI-assisted explanations offer convenience, but patients have different emotional and communication needs. Human interaction remains an important part of patient care."
+},
+
+{
+  title: "A request to share your data",
+  place: "Before leaving the clinic",
+  topic: "Privacy and consent",
+  story: "The clinic invites you to participate in an optional research project. The researchers want to use patient information to improve an AI system.",
+  speaker: "Research coordinator",
+  dialogue: "Participation is voluntary. Your decision will not affect your care.",
+  question: "What would you choose?",
+  choices: [
+    "I'd consider participating if my information is protected.",
+    "I want to know who has access and how my information will be used.",
+    "I'd rather keep my medical information out of the project."
+  ],
+  responses: [
+    "The coordinator provides information about the study and its privacy safeguards before asking for your consent.",
+    "The coordinator reviews the consent materials with you, including data access and potential privacy risks.",
+    "The coordinator respects your decision. Your care continues without participation in the research project."
+  ],
+  lesson: "Medical information is sensitive. Informed consent for optional research involves understanding its purpose, potential risks, data use, and available choices."
+},
+
+{
+  title: "Going home",
+  place: "The end of your visit",
+  topic: "Responsibility",
+  story: "You receive written instructions prepared with help from AI and reviewed by the care team. While reading them, you notice a detail that seems different from what your doctor told you.",
+  speaker: "Your nurse",
+  dialogue: "Before you leave, do you have any questions about your instructions?",
+  question: "What would you ask for?",
+  choices: [
+    "I'd like the team to confirm and correct the instructions.",
+    "I'd like to know why the written and verbal instructions are different.",
+    "I'd prefer the nurse to review the entire plan with me personally."
+  ],
+  responses: [
+    "Your nurse checks the discrepancy with the care team and provides clarified instructions.",
+    "Your nurse investigates the difference and explains the confirmed instructions before you leave.",
+    "Your nurse reviews the plan with you, confirms the correct information, and answers your questions."
+  ],
+  lesson: "AI-generated documents sometimes contain errors, even after review. Healthcare teams need to verify information and respond to concerns. Patients should feel comfortable asking for clarification."
+}
+
+];
+
+const comfort = [
+  "Comfortable",
+  "Unsure",
+  "Uncomfortable"
+];
+
+let step = -1;
+let initial = null;
+let finalComfort = null;
+let answers = Array(scenarios.length).fill(null);
+
+const screen = document.getElementById("screen");
+
+function visual(index) {
+  return `
+    <div class="visual">
+      <svg viewBox="0 0 320 165"
+           role="img"
+           aria-label="${scenarios[index].place}">
+        ${illustrations[index]}
+      </svg>
+      <span class="small">${scenarios[index].place}</span>
+    </div>
+  `;
+}
+
+function focusHeading() {
+  const heading = screen.querySelector("h2");
+  if (heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({preventScroll:true});
+  }
+}
+
+function goToJourney() {
+  document.getElementById("journey").scrollIntoView({
+    behavior: "smooth"
+  });
+  focusHeading();
+}
+
+function render() {
+
+  if (step === -1) {
+    screen.innerHTML = `
+      <span class="eyebrow">Part two · Your patient journey</span>
+      <h2>Before your appointment</h2>
+
+      <div class="mini">
+        <strong>Your fictional patient file</strong>
+        <p>
+          Reason for visit: Recurring headaches<br>
+          Location: Outpatient medical clinic<br>
+          Upcoming visit: Medical evaluation and follow-up
+        </p>
+      </div>
+
+      <p>
+        For the next few minutes, you're the patient.
+        Before we begin, how comfortable would you feel
+        knowing your doctor uses AI during your care?
+      </p>
+
+      ${comfort.map((c,i) => `
+        <button class="choice ${initial === i ? "selected" : ""}"
+                onclick="start(${i})">${c}</button>
+      `).join("")}
+
+      <p class="small">
+        There are no right or wrong answers.
+        Choose what feels closest to your own preferences.
+      </p>
+    `;
+    return;
+  }
+
+  if (step === scenarios.length) {
+    showResults();
+    return;
+  }
+
+  const s = scenarios[step];
+  const selected = answers[step];
+
+  screen.innerHTML = `
+    <span class="eyebrow">
+      Your patient journey · Decision ${step + 1} of ${scenarios.length}
+    </span>
+
+    <div class="progress"
+         role="progressbar"
+         aria-valuemin="0"
+         aria-valuemax="${scenarios.length}"
+         aria-valuenow="${step+1}"
+         aria-label="Patient journey progress">
+      ${scenarios.map((_,i) =>
+        `<span class="${i <= step ? "active" : ""}"></span>`
+      ).join("")}
+    </div>
+
+    ${visual(step)}
+
+    <span class="topic">${s.topic}</span>
+    <h2>${s.title}</h2>
+
+    <p>${s.story}</p>
+
+    <div class="dialogue">
+      <strong>${s.speaker}</strong>
+      <p>“${s.dialogue}”</p>
+    </div>
+
+    <h3>${s.question}</h3>
+
+    ${s.choices.map((c,i) => `
+      <button
+        class="choice ${selected === i ? "selected" : ""}"
+        aria-pressed="${selected === i}"
+        onclick="choose(${i})">
+        ${c}
+      </button>
+    `).join("")}
+
+    ${selected !== null ? `
+      <div class="feedback">
+        <strong>What happens next</strong>
+        <p>${s.responses[selected]}</p>
+      </div>
+
+      <div class="education">
+        <strong>Why this matters</strong>
+        <p>${s.lesson}</p>
+      </div>
+    ` : ""}
+
+    <div class="controls">
+      <button class="secondary" onclick="move(-1)">Back</button>
+
+      <button onclick="move(1)"
+        ${selected === null ? "disabled" : ""}>
+        ${step === scenarios.length - 1 ? "See my reflection" : "Continue"}
+      </button>
+    </div>
+  `;
+}
+
+function start(i) {
+  initial = i;
+  step = 0;
+  render();
+  goToJourney();
+}
+
+function choose(i) {
+  answers[step] = i;
+  finalComfort = null;
+  render();
+  screen.querySelectorAll(".choice")[i].focus({
+    preventScroll: true
+  });
+}
+
+function move(direction) {
+  if (direction === 1 &&
+      step >= 0 &&
+      step < scenarios.length &&
+      answers[step] === null) return;
+
+  step = Math.max(-1, Math.min(scenarios.length, step + direction));
+  render();
+  goToJourney();
+}
+
+function showResults() {
+
+  const counts = [0,0,0];
+
+  answers.forEach(a => {
+    if (a !== null) counts[a]++;
+  });
+
+  const labels = [
+    "Accepted the offered form of assistance",
+    "Requested more information",
+    "Requested a different or more personal approach"
+  ];
+
+  const reflections = [
+    "Several of your choices suggest you value the convenience or support AI offers. What safeguards would help you maintain that trust?",
+    "Several of your choices suggest you value explanations before making decisions. Would clearer information about AI change your comfort level?",
+    "Several of your choices suggest you value personal involvement or greater control. Which parts of your care would you most want to discuss with a healthcare professional?"
+  ];
+
+  const highest = Math.max(...counts);
+  const leaders = counts
+    .map((n,i) => n === highest ? i : -1)
+    .filter(i => i !== -1);
+
+  const reflection = leaders.length === 1
+    ? reflections[leaders[0]]
+    : "Your choices varied depending on the situation. Consider why you welcomed certain forms of assistance and preferred more information or personal involvement in others.";
+
+  screen.innerHTML = `
+    <span class="eyebrow">Part three · Your reflection</span>
+
+    <h2>What mattered to you?</h2>
+
+    <div class="visual">
+      <svg viewBox="0 0 320 165" aria-hidden="true">
+        <circle cx="160" cy="82" r="65" fill="#ffffff"/>
+        <path d="M102 58Q130 27 160 58Q190 27 218 58Q240 90 160 132Q80 90 102 58Z" fill="#78a7b9"/>
+        <path d="M92 83H135L145 65L156 101L170 52L184 83H228" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <strong>You've completed your patient journey.</strong>
+    </div>
+
+    <p>
+      You began the experience feeling
+      <strong>${comfort[initial].toLowerCase()}</strong>
+      about AI in healthcare.
+    </p>
+
+    <h3>A closer look at your choices</h3>
+
+    ${counts.map((n,i) => `
+      <p>${labels[i]}: <strong>${n} of 6</strong></p>
+      <div class="bar">
+        <span style="width:${n / scenarios.length * 100}%"></span>
+      </div>
+    `).join("")}
+
+    <div class="education">
+      <strong>Something to think about</strong>
+      <p>${reflection}</p>
+      <p class="small">
+        These categories summarize the options you selected.
+        They are not a personality test or medical assessment.
+      </p>
+    </div>
+
+    <h3>Look back at your decisions</h3>
+
+    ${scenarios.map((s,i) => `
+      <details>
+        <summary>${i+1}. ${s.title}</summary>
+        <p><strong>Your choice:</strong> ${s.choices[answers[i]]}</p>
+        <p>${s.responses[answers[i]]}</p>
+        <p><strong>What you learned:</strong> ${s.lesson}</p>
+      </details>
+    `).join("")}
+
+    <h3>How do you feel about AI in healthcare now?</h3>
+
+    ${comfort.map((c,i) => `
+      <button
+        class="choice ${finalComfort === i ? "selected" : ""}"
+        aria-pressed="${finalComfort === i}"
+        onclick="finish(${i})">${c}</button>
+    `).join("")}
+
+    ${finalComfort !== null ? `
+      <div class="feedback">
+        <strong>Before:</strong> ${comfort[initial]}<br>
+        <strong>After:</strong> ${comfort[finalComfort]}
+
+        <p>
+          ${finalComfort === initial
+            ? "Your overall comfort level stayed the same. Did any individual situation make you question your original perspective?"
+            : "Your comfort level changed during the experience. Which moment influenced you the most?"}
+        </p>
+
+        <p>
+          If you were receiving care tomorrow,
+          what would you want your healthcare team
+          to explain about their use of AI?
+        </p>
+      </div>
+    ` : ""}
+
+    <div class="controls">
+      <button class="secondary" onclick="move(-1)">Back</button>
+      <button onclick="restart()">Try again</button>
+    </div>
+
+    <p>
+      <a href="#research">Revisit the research</a>
+      ·
+      <a href="#about">Read about the project</a>
+    </p>
+  `;
+}
+
+function finish(i) {
+  finalComfort = i;
+  render();
+  screen.querySelectorAll(".choice")[i].focus({
+    preventScroll: true
+  });
+}
+
+function restart() {
+  step = -1;
+  initial = null;
+  finalComfort = null;
+  answers = Array(scenarios.length).fill(null);
+  render();
+  goToJourney();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
+
